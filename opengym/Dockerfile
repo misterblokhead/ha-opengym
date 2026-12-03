@@ -1,5 +1,5 @@
 # Both images are pinned by tag and multi-arch index digest; Dependabot updates the two together.
-FROM ghcr.io/duartesantos8/opengym-web:1.4.3@sha256:e77ef879d10549acc88a888e0cd4d566592c5680bee6436b05071678fcf8b512 AS web
+FROM ghcr.io/duartesantos8/opengym-web:1.4.6@sha256:0090133859add25df7e53d707176071d10654bac4611ab57924430b76f6b0d53 AS web
 # The web image's CSP carries the hash of openGym's inline script, which changes per version.
 # Only frame-ancestors changes, so Home Assistant's ingress can frame the app.
 RUN printf '%s' "$CONTENT_SECURITY_POLICY" | sed "s/frame-ancestors 'none'/frame-ancestors 'self'/" > /tmp/csp \
