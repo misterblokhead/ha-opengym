@@ -5,7 +5,7 @@ FROM ghcr.io/duartesantos8/opengym-web:1.4.3@sha256:e77ef879d10549acc88a888e0cd4
 RUN printf '%s' "$CONTENT_SECURITY_POLICY" | sed "s/frame-ancestors 'none'/frame-ancestors 'self'/" > /tmp/csp \
  && grep -q "frame-ancestors 'self'" /tmp/csp
 
-FROM ghcr.io/duartesantos8/opengym-api:1.4.3@sha256:21d1fde39470d9c91424db51be64f5dd57c75b0b493345016f1d6e268dceae16
+FROM ghcr.io/duartesantos8/opengym-api:1.4.7@sha256:8f66d869af24b6c41cdb847f4ade24a42eae0d415389a6e2a51e9899fd2f4056
 # su-exec starts openGym and nginx as unprivileged users. nginx's "user" line only applies to a root master.
 RUN apk add --no-cache nginx gettext su-exec \
  && sed -i '/^user nginx;$/d' /etc/nginx/nginx.conf \
